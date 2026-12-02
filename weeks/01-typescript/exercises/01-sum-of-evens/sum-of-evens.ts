@@ -20,5 +20,13 @@
  * Stuck? Open HINTS.md in this folder, one hint at a time.
  */
 export function sumOfEvens(numbers: number[]): number {
-  throw new Error("Not implemented");
+  // throw new Error("Not implemented");
+
+  let sum = 0;
+  for (const n of numbers){
+    if (n % 2 === 0) {
+      sum += n;
+    }
+  }
+  return sum;
 }

@@ -22,5 +22,25 @@
  * Stuck? Open HINTS.md in this folder, one hint at a time.
  */
 export function toE164(input: string): string | null {
-  throw new Error("Not implemented");
+  // throw new Error("Not implemented");
+
+  const phone = input.trim();
+  const allowedFormat = /^\+?[\d\s.()[\]-]*$/;
+
+  if (!allowedFormat.test(phone)) {
+    return null;
+  }
+
+  const digits = phone.replace(/\D/g, "");
+
+  if (digits.length === 10) {
+    return "+1" + digits;
+  }
+
+  if (digits.length === 11 && digits.startsWith("1")) {
+    return "+" + digits;
+  }
+
+  return null;
+
 }

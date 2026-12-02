@@ -21,5 +21,23 @@
  * Stuck? Open HINTS.md in this folder, one hint at a time.
  */
 export function wordCount(text: string): Record<string, number> {
-  throw new Error("Not implemented");
+  // throw new Error("Not implemented");
+
+  const counts: Record<string, number> = {};
+  const lowerText = text.toLowerCase();
+  const words = lowerText.match(/[a-z0-9]+(?:'[a-z0-9]+)*/g);
+
+  if (words === null) {
+    return counts;
+  }
+
+  for (const word of words) {
+    if (typeof counts[word] === "number") {
+      counts[word] = counts[word] + 1;
+    } else {
+      counts[word] = 1;
+    }
+  }
+
+  return counts;
 }
