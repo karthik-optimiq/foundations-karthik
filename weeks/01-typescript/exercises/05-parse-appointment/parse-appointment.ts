@@ -32,5 +32,67 @@ export interface Appointment {
 export type ParseResult = { ok: true; value: Appointment } | { ok: false; error: string };
 
 export function parseAppointment(input: unknown): ParseResult {
-  throw new Error("Not implemented");
+  // throw new Error("Not implemented");
+  if (
+    typeof input !== "object" ||
+    input === null ||
+    Array.isArray(input)
+  ) {
+    return { ok: false, error: "input must be an object" };
+  }
+
+  const data = input as Record<string, unknown>;
+
+  if (typeof data.id !== "string" || data.id.trim() === "") {
+    return { ok: false, error: "id must be a non-empty string" };
+  }
+
+  if (
+    typeof data.patientName !== "string" ||
+    data.patientName.trim() === ""
+  ) {
+    return {
+      ok: false,
+      error: "patientName must be a non-empty string"
+    };
+  }
+
+  if (typeof data.startsAt !== "string") {
+    return {
+      ok: false,
+      error: "startsAt must be a string representing a valid date"
+    };
+  }
+
+  const startsAt = new Date(data.startsAt);
+
+  if (Number.isNaN(startsAt.getTime())) {
+    return {
+      ok: false,
+      error: "startsAt must be a string representing a valid date"
+    };
+  }
+
+  if (
+    typeof data.durationMinutes !== "number" ||
+    !Number.isInteger(data.durationMinutes) ||
+    data.durationMinutes < 5 ||
+    data.durationMinutes > 240
+  ) {
+    return {
+      ok: false,
+      error: "durationMinutes must be a whole number from 5 to 240"
+    };
+  }
+
+  return {
+    ok: true,
+    value: {
+      id: data.id,
+      patientName: data.patientName,
+      startsAt: startsAt,
+      durationMinutes: data.durationMinutes
+    }
+  };
+
 }
