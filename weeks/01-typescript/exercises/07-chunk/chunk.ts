@@ -19,5 +19,19 @@
  * Stuck? Open HINTS.md in this folder, one hint at a time.
  */
 export function chunk<T>(items: T[], size: number): T[][] {
-  throw new Error("Not implemented");
+  // throw new Error("Not implemented");
+
+  if (size < 1) {
+    throw new RangeError("size must be at least 1");
+  }
+
+  const groups: T[][] = [];
+
+  for (let index = 0; index < items.length; index += size) {
+    const group = items.slice(index, index + size);
+    groups.push(group);
+  }
+
+  return groups;
+
 }
