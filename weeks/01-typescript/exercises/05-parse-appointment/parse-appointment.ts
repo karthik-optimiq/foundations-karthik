@@ -33,11 +33,7 @@ export type ParseResult = { ok: true; value: Appointment } | { ok: false; error:
 
 export function parseAppointment(input: unknown): ParseResult {
   // throw new Error("Not implemented");
-  if (
-    typeof input !== "object" ||
-    input === null ||
-    Array.isArray(input)
-  ) {
+  if ( typeof input !== "object" || input === null || Array.isArray(input)) {
     return { ok: false, error: "input must be an object" };
   }
 
@@ -47,10 +43,7 @@ export function parseAppointment(input: unknown): ParseResult {
     return { ok: false, error: "id must be a non-empty string" };
   }
 
-  if (
-    typeof data.patientName !== "string" ||
-    data.patientName.trim() === ""
-  ) {
+  if ( typeof data.patientName !== "string" || data.patientName.trim() === "") {
     return {
       ok: false,
       error: "patientName must be a non-empty string"
@@ -74,10 +67,8 @@ export function parseAppointment(input: unknown): ParseResult {
   }
 
   if (
-    typeof data.durationMinutes !== "number" ||
-    !Number.isInteger(data.durationMinutes) ||
-    data.durationMinutes < 5 ||
-    data.durationMinutes > 240
+    typeof data.durationMinutes !== "number" || !Number.isInteger(data.durationMinutes) ||
+    data.durationMinutes < 5 || data.durationMinutes > 240
   ) {
     return {
       ok: false,
