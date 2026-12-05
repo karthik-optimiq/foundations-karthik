@@ -27,23 +27,52 @@ export class InvalidTransitionError extends Error {}
 export class Appointment {
   constructor(readonly id: string) {}
 
+  private currentStatus: AppointmentStatus = "scheduled";
+  private statusHistory: AppointmentStatus[] = ["scheduled"];
+  
   get status(): AppointmentStatus {
-    throw new Error("Not implemented");
+    return this.currentStatus;
   }
 
   get history(): AppointmentStatus[] {
-    throw new Error("Not implemented");
+    // throw new Error("Not implemented");
+    return [...this.statusHistory];
   }
 
   checkIn(): void {
-    throw new Error("Not implemented");
+    // throw new Error("Not implemented");
+    if (this.currentStatus !== "scheduled") {
+      throw new InvalidTransitionError(
+        "Only a scheduled appointment can be checked in"
+      );
+    }this.currentStatus = "checked-in";
+    this.statusHistory.push("checked-in");
   }
 
   complete(): void {
-    throw new Error("Not implemented");
+    // throw new Error("Not implemented");
+    if (this.currentStatus !== "checked-in") {
+      throw new InvalidTransitionError(
+        "Only a checked-in appointment can be completed"
+      );
+    }
+
+    this.currentStatus = "completed";
+    this.statusHistory.push("completed");
   }
 
   cancel(_reason: string): void {
-    throw new Error("Not implemented");
+    // throw new Error("Not implemented");
+    if (
+      this.currentStatus !== "scheduled" &&
+      this.currentStatus !== "checked-in"
+    ) {
+      throw new InvalidTransitionError(
+        "Only a scheduled or checked-in appointment can be cancelled"
+      );
+    }
+
+    this.currentStatus = "cancelled";
+    this.statusHistory.push("cancelled");
   }
 }

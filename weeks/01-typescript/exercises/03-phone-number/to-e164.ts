@@ -25,7 +25,8 @@ export function toE164(input: string): string | null {
   // throw new Error("Not implemented");
 
   const phone = input.trim();
-  const allowedFormat = /^\+?[\d\s.()[\]-]*$/;
+  // const allowedFormat = /^\+?[\d\s.()[\]-]*$/;
+  const allowedFormat = /^(\+?1[\s.-]?)?(\([2-9]\d{2}\)|[2-9]\d{2})[\s.-]?\d{3}[\s.-]?\d{4}$/;
 
   if (!allowedFormat.test(phone)) {
     return null;
